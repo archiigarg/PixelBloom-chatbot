@@ -1,0 +1,42 @@
+######## Requirements for LLMWare Chatbot ########
+# Version pinning strategy: lower bounds for needed features + conservative upper caps to minimize unexpected breaking changes.
+# Adjust as you upgrade; run tests after modifying.
+
+# Core llmware dependency
+llmware>=0.3.0,<1.0.0
+
+# Vector databases (choose one or more)
+# Vector DB choices (enable only what you need). For simplest install, KEEP ONLY chromadb.
+chromadb>=0.4.0,<0.6.0          # default lightweight vector store (includes hnswlib build)
+# faiss-cpu>=1.7.0,<2.0.0       # optional: high‑performance similarity search (wheel availability varies)
+# pymilvus>=2.3.0,<2.5.0        # optional: Milvus support (requires running Milvus server)
+# lancedb>=0.3.0,<0.5.0         # optional: LanceDB support (Rust components)
+
+# UI framework
+streamlit>=1.32.0,<2.0.0
+
+# Additional ML dependencies
+transformers>=4.36.0,<5.0.0
+torch>=2.0.0,<3.0.0             # ensure compatible with local model backends
+sentence-transformers>=2.2.0,<3.0.0
+
+# Database support
+pymongo>=4.0.0,<5.0.0           # optional: MongoDB
+psycopg2-binary>=2.9.0,<3.0.0    # optional: Postgres
+# sqlite3 is part of the Python standard library; no need to list
+
+# Web scraping and parsing
+beautifulsoup4>=4.12.0,<5.0.0
+requests>=2.31.0,<3.0.0
+
+# Utility libraries
+pandas>=2.0.0,<3.0.0
+numpy>=1.24.0,<2.0.0
+python-dotenv>=1.0.0,<2.0.0
+
+# Dev & Testing (optional)
+# pytest>=7.4.0,<9.0.0
+# mypy>=1.6.0,<2.0.0
+# black>=23.7.0,<25.0.0
+
+######## End Requirements ########
